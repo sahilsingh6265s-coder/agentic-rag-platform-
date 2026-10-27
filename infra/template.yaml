@@ -1,0 +1,125 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Agentic RAG Platform - serverless infrastructure.
+  Orchestrator Lambda routes queries to RAG (Bedrock Knowledge Base) or
+  MCP tool Lambdas (ticketing, status check). DynamoDB stores tickets and
+  conversation state. S3 holds source documents for the knowledge base.
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 512
+    Runtime: python3.12
+
+Resources:
+
+  # ---------- Storage ----------
+
+  DocumentsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "agentic-rag-docs-${AWS::AccountId}"
+      VersioningConfiguration:
+        Status: Enabled
+
+  TicketsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: agentic-rag-tickets
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: ticket_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: ticket_id
+          KeyType: HASH
+
+  ConversationTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: agentic-rag-conversations
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: session_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: session_id
+          KeyType: HASH
+
+  # ---------- Orchestrator (entry point) ----------
+
+  OrchestratorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: agentic-rag-orchestrator
+      CodeUri: ../src/agents/
+      Handler: orchestrator_lambda.handler
+      Environment:
+        Variables:
+          LOCAL_MODE: "false"
+          BEDROCK_KB_ID: !Ref BedrockKnowledgeBaseId
+          TICKETS_TABLE: !Ref TicketsTable
+          AWS_REGION: !Ref AWS::Region
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref TicketsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ConversationTable
+        - Statement:
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+                - bedrock:Retrieve
+              Resource: "*"
+            - Effect: Allow
+              Action:
+                - lambda:InvokeFunction
+              Resource:
+                - !GetAtt TicketToolFunction.Arn
+                - !GetAtt StatusToolFunction.Arn
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            Path: /query
+            Method: post
+
+  # ---------- MCP Tool Lambdas ----------
+
+  TicketToolFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: agentic-rag-mcp-ticket-tool
+      CodeUri: ../src/mcp_servers/
+      Handler: ticket_server.lambda_handler
+      Environment:
+        Variables:
+          TICKETS_TABLE: !Ref TicketsTable
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref TicketsTable
+
+  StatusToolFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: agentic-rag-mcp-status-tool
+      CodeUri: ../src/mcp_servers/
+      Handler: status_server.lambda_handler
+
+  # ---------- Parameters ----------
+
+Parameters:
+  BedrockKnowledgeBaseId:
+    Type: String
+    Description: ID of the pre-provisioned Bedrock Knowledge Base (created via console/CLI, backed by OpenSearch Serverless, ingesting from DocumentsBucket)
+    Default: "REPLACE_WITH_REAL_KB_ID"
+
+Outputs:
+  ApiEndpoint:
+    Description: "Invoke URL for the orchestrator API"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/query"
+  DocumentsBucketName:
+    Value: !Ref DocumentsBucket
+  TicketsTableName:
+    Value: !Ref TicketsTable
