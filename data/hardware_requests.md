@@ -1,3 +1,4 @@
+<!-- Fictional demonstration policy; not actual enterprise guidance. -->
 # Hardware and Software Request Policy
 
 New employees are issued a standard laptop (16GB RAM, 512GB SSD) within the first 3 business days of joining. Requests for upgraded hardware (e.g., additional RAM, external monitors) require manager approval.

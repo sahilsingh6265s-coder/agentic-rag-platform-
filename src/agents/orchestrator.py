@@ -27,11 +27,13 @@ class Orchestrator:
     def classify(self, query: str) -> str:
         return call_llm(query, system="classify this query as ACTION or KNOWLEDGE")
 
-    def route(self, query: str) -> dict:
+    def route(self, query: str, confirmation: bool = False) -> dict:
         intent = self.classify(query)
 
         if intent == "ACTION":
-            result = self.action_agent.handle(query)
+            result = self.action_agent.handle(
+                query, confirmed=confirmation is True
+            )
         else:
             result = self.retriever_agent.handle(query)
 

@@ -14,15 +14,30 @@ from status_server import check_system_status
 
 
 class ActionAgent:
-    def handle(self, query: str) -> dict:
+    def handle(self, query: str, confirmed: bool = False) -> dict:
         q = query.lower()
 
-        # simple intent routing - in production this would be an LLM
-        # function-calling decision over the MCP tool schemas
         if "vpn" in q or "status" in q:
             status = check_system_status("VPN")
             if status["status"] != "Healthy":
-                ticket = create_ticket("vpn_failure", query, priority="High")
+                if confirmed is not True:
+                    return {
+                        "agent": "ActionAgent",
+                        "tool_calls": ["check_system_status"],
+                        "answer": (
+                            f"VPN system status: {status['status']}. "
+                            "Would you like me to create a high-priority support ticket?"
+                        ),
+                        "needs_confirmation": True,
+                        "pending_action": {
+                            "issue_type": "vpn_failure",
+                            "description": query,
+                            "priority": "High",
+                        },
+                    }
+                ticket = create_ticket(
+                    "vpn_failure", query, priority="High", confirmed=True
+                )
                 return {
                     "agent": "ActionAgent",
                     "tool_calls": ["check_system_status", "create_ticket"],
@@ -36,7 +51,24 @@ class ActionAgent:
 
         # default: treat as a ticket-worthy request
         priority = "High" if any(k in q for k in ["broken", "urgent", "asap"]) else "Medium"
-        ticket = create_ticket("general_request", query, priority=priority)
+        if confirmed is not True:
+            return {
+                "agent": "ActionAgent",
+                "tool_calls": [],
+                "answer": (
+                    f"Would you like me to create a {priority.lower()}-priority "
+                    "support ticket for this request?"
+                ),
+                "needs_confirmation": True,
+                "pending_action": {
+                    "issue_type": "general_request",
+                    "description": query,
+                    "priority": priority,
+                },
+            }
+        ticket = create_ticket(
+            "general_request", query, priority=priority, confirmed=True
+        )
         return {
             "agent": "ActionAgent",
             "tool_calls": ["create_ticket"],

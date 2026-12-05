@@ -1,3 +1,4 @@
+<!-- Fictional demonstration policy; not actual enterprise guidance. -->
 # Password Reset Policy
 
 All employees must reset their passwords every 90 days. Passwords must be at least 12 characters long and include one uppercase letter, one number, and one special character.
