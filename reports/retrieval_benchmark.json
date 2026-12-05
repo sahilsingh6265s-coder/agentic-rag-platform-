@@ -1,0 +1,4574 @@
+{
+  "generated_at_utc": "2026-12-05T09:32:20.158871+00:00",
+  "benchmark": "benchmarks/retrieval_questions.json",
+  "corpus": "data",
+  "question_count": 60,
+  "description": "Labeled fictional-enterprise retrieval benchmark; kept outside data/ and excluded from indexing.",
+  "summaries": [
+    {
+      "mode": "tfidf",
+      "question_count": 60,
+      "in_domain_count": 53,
+      "out_of_domain_count": 7,
+      "mean_latency_seconds": 0.00048126333858817817,
+      "initialization_seconds": 0.03593040001578629,
+      "out_of_domain_rejection_accuracy": 0.8571428571428571,
+      "metrics": {
+        "recall_at_1": 0.6493710691823898,
+        "recall_at_3": 0.878930817610063,
+        "recall_at_5": 0.9544025157232705,
+        "mrr": 0.9166666666666667,
+        "precision_at_5": 0.2943396226415095
+      },
+      "relevance_threshold": 0.05
+    },
+    {
+      "mode": "semantic",
+      "question_count": 60,
+      "in_domain_count": 53,
+      "out_of_domain_count": 7,
+      "mean_latency_seconds": 0.01973593330864484,
+      "initialization_seconds": 0.46144960005767643,
+      "out_of_domain_rejection_accuracy": 1.0,
+      "metrics": {
+        "recall_at_1": 0.7122641509433962,
+        "recall_at_3": 0.8930817610062893,
+        "recall_at_5": 0.9528301886792453,
+        "mrr": 0.9487421383647798,
+        "precision_at_5": 0.2981132075471698
+      },
+      "relevance_threshold": 0.35
+    },
+    {
+      "mode": "hybrid",
+      "question_count": 60,
+      "in_domain_count": 53,
+      "out_of_domain_count": 7,
+      "mean_latency_seconds": 0.018792746673958995,
+      "initialization_seconds": 0.024271800182759762,
+      "out_of_domain_rejection_accuracy": 1.0,
+      "metrics": {
+        "recall_at_1": 0.6839622641509434,
+        "recall_at_3": 0.9072327044025158,
+        "recall_at_5": 0.9716981132075472,
+        "mrr": 0.9465408805031446,
+        "precision_at_5": 0.30566037735849055
+      },
+      "relevance_threshold": 0.35
+    }
+  ],
+  "results": [
+    {
+      "mode": "tfidf",
+      "question_id": "q001",
+      "category": "exact_keyword",
+      "query": "Password expires every 90 days and must be at least 12 characters.",
+      "relevant_docs": [
+        "password_policy.md"
+      ],
+      "retrieved_docs": [
+        "password_policy.md",
+        "cybersecurity_baseline.md",
+        "employee_onboarding.md",
+        "access_permissions.md",
+        "hardware_requests.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0005292000714689493,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q002",
+      "category": "paraphrased",
+      "query": "What password rules apply, including password history and forgotten-password resets?",
+      "relevant_docs": [
+        "password_policy.md"
+      ],
+      "retrieved_docs": [
+        "password_policy.md",
+        "phishing_response.md",
+        "cybersecurity_baseline.md",
+        "employee_onboarding.md",
+        "email_troubleshooting.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004592000041157007,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q003",
+      "category": "exact_keyword",
+      "query": "Standard laptop with 16GB RAM and 512GB SSD is delivered within 3 business days.",
+      "relevant_docs": [
+        "hardware_requests.md"
+      ],
+      "retrieved_docs": [
+        "hardware_requests.md",
+        "employee_onboarding.md",
+        "employee_offboarding.md",
+        "data_backup_recovery.md",
+        "software_installation.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004517000634223223,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q004",
+      "category": "paraphrased",
+      "query": "How do I request a monitor or a replacement for damaged equipment?",
+      "relevant_docs": [
+        "hardware_requests.md"
+      ],
+      "retrieved_docs": [
+        "hardware_requests.md",
+        "employee_onboarding.md",
+        "employee_offboarding.md",
+        "password_policy.md",
+        "escalation_procedures.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004093002062290907,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q005",
+      "category": "exact_keyword",
+      "query": "GlobalProtect VPN requires a company-managed laptop and times out after 8 hours.",
+      "relevant_docs": [
+        "vpn_access.md"
+      ],
+      "retrieved_docs": [
+        "vpn_access.md",
+        "remote_work_policy.md",
+        "employee_onboarding.md",
+        "escalation_procedures.md",
+        "password_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004088999703526497,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q006",
+      "category": "paraphrased",
+      "query": "Can I use my own computer to reach internal systems from home?",
+      "relevant_docs": [
+        "vpn_access.md",
+        "remote_work_policy.md"
+      ],
+      "retrieved_docs": [
+        "acceptable_use.md",
+        "remote_work_policy.md",
+        "employee_onboarding.md",
+        "vpn_access.md",
+        "data_classification.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0006872001104056835,
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.5,
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q007",
+      "category": "exact_keyword",
+      "query": "Non-catalog software requires a security review that takes 2-3 business days.",
+      "relevant_docs": [
+        "software_installation.md"
+      ],
+      "retrieved_docs": [
+        "software_installation.md",
+        "hardware_requests.md",
+        "access_permissions.md",
+        "acceptable_use.md",
+        "employee_onboarding.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0006583998911082745,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q008",
+      "category": "paraphrased",
+      "query": "How can I get a new application installed if it is not in the approved catalog?",
+      "relevant_docs": [
+        "software_installation.md"
+      ],
+      "retrieved_docs": [
+        "software_installation.md",
+        "hardware_requests.md",
+        "vpn_access.md",
+        "employee_onboarding.md",
+        "access_permissions.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004885001108050346,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q009",
+      "category": "exact_keyword",
+      "query": "Managed devices require disk encryption, endpoint protection, updates, and MFA.",
+      "relevant_docs": [
+        "cybersecurity_baseline.md"
+      ],
+      "retrieved_docs": [
+        "endpoint_protection.md",
+        "cybersecurity_baseline.md",
+        "employee_onboarding.md",
+        "software_installation.md",
+        "remote_work_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004328999202698469,
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q010",
+      "category": "paraphrased",
+      "query": "What security controls must remain enabled on a company computer?",
+      "relevant_docs": [
+        "cybersecurity_baseline.md",
+        "endpoint_protection.md"
+      ],
+      "retrieved_docs": [
+        "endpoint_protection.md",
+        "acceptable_use.md",
+        "cybersecurity_baseline.md",
+        "software_installation.md",
+        "phishing_response.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00042530009523034096,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q011",
+      "category": "exact_keyword",
+      "query": "Report phishing with the mail client's Report Phishing action; do not click links.",
+      "relevant_docs": [
+        "phishing_response.md"
+      ],
+      "retrieved_docs": [
+        "phishing_response.md",
+        "email_troubleshooting.md",
+        "remote_work_policy.md",
+        "data_classification.md",
+        "vpn_access.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00048319995403289795,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q012",
+      "category": "paraphrased",
+      "query": "I entered my password after following a suspicious email link. What should I do?",
+      "relevant_docs": [
+        "phishing_response.md",
+        "password_policy.md"
+      ],
+      "retrieved_docs": [
+        "phishing_response.md",
+        "password_policy.md",
+        "cybersecurity_baseline.md",
+        "email_troubleshooting.md",
+        "employee_onboarding.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004320000298321247,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q013",
+      "category": "exact_keyword",
+      "query": "Hiring managers submit onboarding requests at least 5 business days before start.",
+      "relevant_docs": [
+        "employee_onboarding.md"
+      ],
+      "retrieved_docs": [
+        "employee_onboarding.md",
+        "hardware_requests.md",
+        "escalation_procedures.md",
+        "employee_offboarding.md",
+        "software_installation.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004102000966668129,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q014",
+      "category": "paraphrased",
+      "query": "When should IT receive the new hire setup details and how quickly is a laptop ready?",
+      "relevant_docs": [
+        "employee_onboarding.md",
+        "hardware_requests.md"
+      ],
+      "retrieved_docs": [
+        "incident_management.md",
+        "hardware_requests.md",
+        "data_classification.md",
+        "employee_onboarding.md",
+        "employee_offboarding.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00041069998405873775,
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.5,
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q015",
+      "category": "exact_keyword",
+      "query": "Urgent employee offboarding disables access and revokes sessions within 15 minutes.",
+      "relevant_docs": [
+        "employee_offboarding.md"
+      ],
+      "retrieved_docs": [
+        "employee_offboarding.md",
+        "access_permissions.md",
+        "employee_onboarding.md",
+        "service_level_agreements.md",
+        "vpn_access.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004422001074999571,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q016",
+      "category": "paraphrased",
+      "query": "What happens to accounts, active tokens, and company devices when someone leaves?",
+      "relevant_docs": [
+        "employee_offboarding.md"
+      ],
+      "retrieved_docs": [
+        "acceptable_use.md",
+        "employee_offboarding.md",
+        "access_permissions.md",
+        "remote_work_policy.md",
+        "cybersecurity_baseline.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004579999949783087,
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q017",
+      "category": "exact_keyword",
+      "query": "Privileged access is time-limited, normally no longer than 1 hour, and requires MFA.",
+      "relevant_docs": [
+        "access_permissions.md"
+      ],
+      "retrieved_docs": [
+        "access_permissions.md",
+        "employee_onboarding.md",
+        "vpn_access.md",
+        "service_level_agreements.md",
+        "phishing_response.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0005388001445680857,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q018",
+      "category": "paraphrased",
+      "query": "Who approves elevated access and how often are user permissions reviewed?",
+      "relevant_docs": [
+        "access_permissions.md"
+      ],
+      "retrieved_docs": [
+        "access_permissions.md",
+        "employee_onboarding.md",
+        "software_installation.md",
+        "employee_offboarding.md",
+        "vpn_access.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00047389999963343143,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q019",
+      "category": "exact_keyword",
+      "query": "For email sync failure, check network, status dashboard, mailbox quota, and client version.",
+      "relevant_docs": [
+        "email_troubleshooting.md"
+      ],
+      "retrieved_docs": [
+        "email_troubleshooting.md",
+        "network_outages.md",
+        "remote_work_policy.md",
+        "vpn_access.md",
+        "change_management.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004708999767899513,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q020",
+      "category": "paraphrased",
+      "query": "Webmail works but my desktop mail app will not sync. What checks are recommended?",
+      "relevant_docs": [
+        "email_troubleshooting.md"
+      ],
+      "retrieved_docs": [
+        "email_troubleshooting.md",
+        "phishing_response.md",
+        "network_outages.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004912998992949724,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q021",
+      "category": "exact_keyword",
+      "query": "Check the Systems Status Dashboard before diagnosing a company network outage.",
+      "relevant_docs": [
+        "network_outages.md"
+      ],
+      "retrieved_docs": [
+        "network_outages.md",
+        "remote_work_policy.md",
+        "vpn_access.md",
+        "acceptable_use.md",
+        "email_troubleshooting.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004279001150280237,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q022",
+      "category": "paraphrased",
+      "query": "Several colleagues at my office lost connectivity. What information should I report?",
+      "relevant_docs": [
+        "network_outages.md"
+      ],
+      "retrieved_docs": [
+        "data_classification.md",
+        "network_outages.md",
+        "remote_work_policy.md",
+        "acceptable_use.md",
+        "cybersecurity_baseline.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00041370000690221786,
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q023",
+      "category": "exact_keyword",
+      "query": "Priority 1 is a critical business-wide outage or severe active security event.",
+      "relevant_docs": [
+        "incident_management.md"
+      ],
+      "retrieved_docs": [
+        "incident_management.md",
+        "network_outages.md",
+        "escalation_procedures.md",
+        "service_level_agreements.md",
+        "endpoint_protection.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004282998852431774,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q024",
+      "category": "paraphrased",
+      "query": "How are IT incidents prioritized and how often are critical incidents updated?",
+      "relevant_docs": [
+        "incident_management.md",
+        "service_level_agreements.md"
+      ],
+      "retrieved_docs": [
+        "incident_management.md",
+        "network_outages.md",
+        "escalation_procedures.md",
+        "employee_offboarding.md",
+        "service_level_agreements.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00045519997365772724,
+      "recall_at_1": 0.5,
+      "recall_at_3": 0.5,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q025",
+      "category": "exact_keyword",
+      "query": "Priority 1 initial response target is 15 minutes; Priority 4 target is 3 business days.",
+      "relevant_docs": [
+        "service_level_agreements.md"
+      ],
+      "retrieved_docs": [
+        "service_level_agreements.md",
+        "incident_management.md",
+        "escalation_procedures.md",
+        "data_backup_recovery.md",
+        "employee_offboarding.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004126999992877245,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q026",
+      "category": "paraphrased",
+      "query": "What are the service desk's first-response goals for major and routine issues?",
+      "relevant_docs": [
+        "service_level_agreements.md"
+      ],
+      "retrieved_docs": [
+        "escalation_procedures.md",
+        "incident_management.md",
+        "service_level_agreements.md",
+        "data_backup_recovery.md",
+        "phishing_response.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004859000910073519,
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.3333333333333333,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q027",
+      "category": "exact_keyword",
+      "query": "Nightly backups are retained 30 days with a 24-hour recovery point target.",
+      "relevant_docs": [
+        "data_backup_recovery.md"
+      ],
+      "retrieved_docs": [
+        "data_backup_recovery.md",
+        "service_level_agreements.md",
+        "hardware_requests.md",
+        "password_policy.md",
+        "escalation_procedures.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004437998868525028,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q028",
+      "category": "paraphrased",
+      "query": "Can IT restore a missing file, and what are the backup recovery targets?",
+      "relevant_docs": [
+        "data_backup_recovery.md"
+      ],
+      "retrieved_docs": [
+        "data_backup_recovery.md",
+        "service_level_agreements.md",
+        "employee_onboarding.md",
+        "data_classification.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00043869996443390846,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q029",
+      "category": "exact_keyword",
+      "query": "Escalate immediately through the incident hotline for a suspected security compromise.",
+      "relevant_docs": [
+        "escalation_procedures.md"
+      ],
+      "retrieved_docs": [
+        "escalation_procedures.md",
+        "cybersecurity_baseline.md",
+        "phishing_response.md",
+        "network_outages.md",
+        "incident_management.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00043160002678632736,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q030",
+      "category": "paraphrased",
+      "query": "My urgent issue has no response. How should I get it in front of an incident lead?",
+      "relevant_docs": [
+        "escalation_procedures.md"
+      ],
+      "retrieved_docs": [
+        "escalation_procedures.md",
+        "employee_offboarding.md",
+        "incident_management.md",
+        "service_level_agreements.md",
+        "network_outages.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00044320011511445045,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q031",
+      "category": "exact_keyword",
+      "query": "Do not share company accounts or bypass security controls under acceptable use.",
+      "relevant_docs": [
+        "acceptable_use.md"
+      ],
+      "retrieved_docs": [
+        "acceptable_use.md",
+        "cybersecurity_baseline.md",
+        "endpoint_protection.md",
+        "software_installation.md",
+        "data_classification.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004779000300914049,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q032",
+      "category": "paraphrased",
+      "query": "May I forward company information to my personal email for convenience?",
+      "relevant_docs": [
+        "acceptable_use.md",
+        "data_classification.md"
+      ],
+      "retrieved_docs": [
+        "data_classification.md",
+        "acceptable_use.md",
+        "email_troubleshooting.md",
+        "phishing_response.md",
+        "remote_work_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00045439996756613255,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q033",
+      "category": "exact_keyword",
+      "query": "Remote employees must use a managed encrypted device and company VPN.",
+      "relevant_docs": [
+        "remote_work_policy.md"
+      ],
+      "retrieved_docs": [
+        "remote_work_policy.md",
+        "vpn_access.md",
+        "acceptable_use.md",
+        "endpoint_protection.md",
+        "network_outages.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00047459988854825497,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q034",
+      "category": "paraphrased",
+      "query": "What are the rules for secure work from a home or public location?",
+      "relevant_docs": [
+        "remote_work_policy.md",
+        "vpn_access.md"
+      ],
+      "retrieved_docs": [
+        "remote_work_policy.md",
+        "data_classification.md",
+        "email_troubleshooting.md",
+        "data_backup_recovery.md",
+        "cybersecurity_baseline.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00044870004057884216,
+      "recall_at_1": 0.5,
+      "recall_at_3": 0.5,
+      "recall_at_5": 0.5,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q035",
+      "category": "exact_keyword",
+      "query": "Production changes need an owner, risk, validation plan, rollback plan, and approval.",
+      "relevant_docs": [
+        "change_management.md"
+      ],
+      "retrieved_docs": [
+        "change_management.md",
+        "incident_management.md",
+        "software_installation.md",
+        "endpoint_protection.md",
+        "acceptable_use.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00045340019278228283,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q036",
+      "category": "paraphrased",
+      "query": "What must be documented before changing a shared service or network system?",
+      "relevant_docs": [
+        "change_management.md"
+      ],
+      "retrieved_docs": [
+        "network_outages.md",
+        "endpoint_protection.md",
+        "access_permissions.md",
+        "change_management.md",
+        "remote_work_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004391998518258333,
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.25,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q037",
+      "category": "exact_keyword",
+      "query": "Lost or stolen laptops must be reported immediately so IT can revoke sessions.",
+      "relevant_docs": [
+        "endpoint_protection.md"
+      ],
+      "retrieved_docs": [
+        "endpoint_protection.md",
+        "hardware_requests.md",
+        "remote_work_policy.md",
+        "cybersecurity_baseline.md",
+        "access_permissions.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004694999661296606,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q038",
+      "category": "paraphrased",
+      "query": "What should I do if endpoint protection reports malware or my device is missing?",
+      "relevant_docs": [
+        "endpoint_protection.md",
+        "cybersecurity_baseline.md"
+      ],
+      "retrieved_docs": [
+        "endpoint_protection.md",
+        "remote_work_policy.md",
+        "employee_onboarding.md",
+        "cybersecurity_baseline.md",
+        "phishing_response.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004588998854160309,
+      "recall_at_1": 0.5,
+      "recall_at_3": 0.5,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q039",
+      "category": "exact_keyword",
+      "query": "Restricted data must not be sent through ordinary email or public file-sharing links.",
+      "relevant_docs": [
+        "data_classification.md"
+      ],
+      "retrieved_docs": [
+        "data_classification.md",
+        "data_backup_recovery.md",
+        "phishing_response.md",
+        "email_troubleshooting.md",
+        "remote_work_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0006153001450002193,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q040",
+      "category": "paraphrased",
+      "query": "How should confidential or restricted business records be shared and stored?",
+      "relevant_docs": [
+        "data_classification.md"
+      ],
+      "retrieved_docs": [
+        "data_classification.md",
+        "software_installation.md",
+        "acceptable_use.md",
+        "employee_offboarding.md",
+        "incident_management.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0010235998779535294,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q041",
+      "category": "multi_document",
+      "query": "A new employee needs a laptop, account, MFA, and role-based system access. What policies apply?",
+      "relevant_docs": [
+        "employee_onboarding.md",
+        "hardware_requests.md",
+        "access_permissions.md",
+        "cybersecurity_baseline.md"
+      ],
+      "retrieved_docs": [
+        "employee_onboarding.md",
+        "access_permissions.md",
+        "hardware_requests.md",
+        "employee_offboarding.md",
+        "email_troubleshooting.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0006343000568449497,
+      "recall_at_1": 0.25,
+      "recall_at_3": 0.75,
+      "recall_at_5": 0.75,
+      "mrr": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q042",
+      "category": "multi_document",
+      "query": "I clicked a phishing link and entered my password. How do I report it and secure the account?",
+      "relevant_docs": [
+        "phishing_response.md",
+        "password_policy.md",
+        "incident_management.md"
+      ],
+      "retrieved_docs": [
+        "phishing_response.md",
+        "email_troubleshooting.md",
+        "password_policy.md",
+        "employee_onboarding.md",
+        "remote_work_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004889999981969595,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 0.6666666666666666,
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q043",
+      "category": "multi_document",
+      "query": "My remote VPN is failing and the status page may show a network outage. What should I check?",
+      "relevant_docs": [
+        "vpn_access.md",
+        "remote_work_policy.md",
+        "network_outages.md"
+      ],
+      "retrieved_docs": [
+        "vpn_access.md",
+        "network_outages.md",
+        "remote_work_policy.md",
+        "email_troubleshooting.md",
+        "endpoint_protection.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00045929988846182823,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q044",
+      "category": "multi_document",
+      "query": "A new hire needs an unapproved application and extra system permissions. What approvals are required?",
+      "relevant_docs": [
+        "employee_onboarding.md",
+        "software_installation.md",
+        "access_permissions.md"
+      ],
+      "retrieved_docs": [
+        "software_installation.md",
+        "access_permissions.md",
+        "hardware_requests.md",
+        "endpoint_protection.md",
+        "employee_onboarding.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004992000758647919,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 0.6666666666666666,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q045",
+      "category": "multi_document",
+      "query": "For a business-wide network outage, what priority, response target, and update process apply?",
+      "relevant_docs": [
+        "network_outages.md",
+        "incident_management.md",
+        "service_level_agreements.md"
+      ],
+      "retrieved_docs": [
+        "network_outages.md",
+        "escalation_procedures.md",
+        "service_level_agreements.md",
+        "incident_management.md",
+        "software_installation.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004467000253498554,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 0.6666666666666666,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q046",
+      "category": "multi_document",
+      "query": "A confidential file is missing after accidental deletion. What recovery and incident policies apply?",
+      "relevant_docs": [
+        "data_backup_recovery.md",
+        "data_classification.md",
+        "incident_management.md"
+      ],
+      "retrieved_docs": [
+        "data_backup_recovery.md",
+        "data_classification.md",
+        "acceptable_use.md",
+        "employee_onboarding.md",
+        "network_outages.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004362999461591244,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 0.6666666666666666,
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q047",
+      "category": "multi_document",
+      "query": "When an employee leaves, how are access removed and assigned hardware returned?",
+      "relevant_docs": [
+        "employee_offboarding.md",
+        "access_permissions.md",
+        "hardware_requests.md"
+      ],
+      "retrieved_docs": [
+        "employee_onboarding.md",
+        "access_permissions.md",
+        "hardware_requests.md",
+        "employee_offboarding.md",
+        "email_troubleshooting.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0005002999678254128,
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.6666666666666666,
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "precision_at_5": 0.6
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q048",
+      "category": "multi_document",
+      "query": "How do privileged account requests use least privilege, approvals, and multi-factor authentication?",
+      "relevant_docs": [
+        "access_permissions.md",
+        "cybersecurity_baseline.md"
+      ],
+      "retrieved_docs": [
+        "access_permissions.md",
+        "cybersecurity_baseline.md",
+        "employee_onboarding.md",
+        "hardware_requests.md",
+        "acceptable_use.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0008053998462855816,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q049",
+      "category": "multi_document",
+      "query": "My email client is failing and I suspect the message that caused it is phishing. What should I do?",
+      "relevant_docs": [
+        "email_troubleshooting.md",
+        "phishing_response.md"
+      ],
+      "retrieved_docs": [
+        "phishing_response.md",
+        "email_troubleshooting.md",
+        "remote_work_policy.md",
+        "vpn_access.md",
+        "acceptable_use.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004976000636816025,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q050",
+      "category": "multi_document",
+      "query": "A Priority 2 network ticket missed its update target. Which escalation and SLA rules apply?",
+      "relevant_docs": [
+        "network_outages.md",
+        "escalation_procedures.md",
+        "service_level_agreements.md"
+      ],
+      "retrieved_docs": [
+        "escalation_procedures.md",
+        "service_level_agreements.md",
+        "network_outages.md",
+        "incident_management.md",
+        "remote_work_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004688000772148371,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q051",
+      "category": "multi_document",
+      "query": "An emergency production fix is needed during a service incident. What change and incident process applies?",
+      "relevant_docs": [
+        "change_management.md",
+        "incident_management.md"
+      ],
+      "retrieved_docs": [
+        "change_management.md",
+        "service_level_agreements.md",
+        "incident_management.md",
+        "network_outages.md",
+        "software_installation.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00048530008643865585,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q052",
+      "category": "multi_document",
+      "query": "A lost laptop may contain restricted information. Which response policies should be followed?",
+      "relevant_docs": [
+        "endpoint_protection.md",
+        "data_classification.md",
+        "incident_management.md"
+      ],
+      "retrieved_docs": [
+        "data_classification.md",
+        "acceptable_use.md",
+        "change_management.md",
+        "cybersecurity_baseline.md",
+        "remote_work_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.0004476001486182213,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 0.3333333333333333,
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q053",
+      "category": "multi_document",
+      "query": "What are the rules for securing confidential data while working remotely and using company systems?",
+      "relevant_docs": [
+        "remote_work_policy.md",
+        "acceptable_use.md",
+        "data_classification.md"
+      ],
+      "retrieved_docs": [
+        "data_classification.md",
+        "acceptable_use.md",
+        "software_installation.md",
+        "vpn_access.md",
+        "data_backup_recovery.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00045909988693892956,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 0.6666666666666666,
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q054",
+      "category": "out_of_domain",
+      "query": "What is the best recipe for sourdough bread?",
+      "relevant_docs": [],
+      "retrieved_docs": [],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00044249999336898327,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q055",
+      "category": "out_of_domain",
+      "query": "Who won the last international cricket championship?",
+      "relevant_docs": [],
+      "retrieved_docs": [],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00046529993414878845,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q056",
+      "category": "out_of_domain",
+      "query": "How do I prune a lemon tree in early spring?",
+      "relevant_docs": [],
+      "retrieved_docs": [],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00043869996443390846,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q057",
+      "category": "out_of_domain",
+      "query": "Recommend a weekend itinerary for visiting Kyoto temples.",
+      "relevant_docs": [],
+      "retrieved_docs": [],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00039389985613524914,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q058",
+      "category": "out_of_domain",
+      "query": "Explain how to tune a guitar by ear.",
+      "relevant_docs": [],
+      "retrieved_docs": [],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00037869997322559357,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q059",
+      "category": "out_of_domain",
+      "query": "What is the current exchange rate between euros and yen?",
+      "relevant_docs": [],
+      "retrieved_docs": [
+        "cybersecurity_baseline.md",
+        "remote_work_policy.md"
+      ],
+      "out_of_domain": true,
+      "rejected": false,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00042949989438056946,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "tfidf",
+      "question_id": "q060",
+      "category": "out_of_domain",
+      "query": "What are the rules of chess castling?",
+      "relevant_docs": [],
+      "retrieved_docs": [],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.05,
+      "latency_seconds": 0.00044000009074807167,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q001",
+      "category": "exact_keyword",
+      "query": "Password expires every 90 days and must be at least 12 characters.",
+      "relevant_docs": [
+        "password_policy.md"
+      ],
+      "retrieved_docs": [
+        "password_policy.md",
+        "access_permissions.md",
+        "employee_offboarding.md",
+        "remote_work_policy.md",
+        "cybersecurity_baseline.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.03092229994945228,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q002",
+      "category": "paraphrased",
+      "query": "What password rules apply, including password history and forgotten-password resets?",
+      "relevant_docs": [
+        "password_policy.md"
+      ],
+      "retrieved_docs": [
+        "password_policy.md",
+        "acceptable_use.md",
+        "employee_offboarding.md",
+        "data_backup_recovery.md",
+        "cybersecurity_baseline.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.03280399995855987,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q003",
+      "category": "exact_keyword",
+      "query": "Standard laptop with 16GB RAM and 512GB SSD is delivered within 3 business days.",
+      "relevant_docs": [
+        "hardware_requests.md"
+      ],
+      "retrieved_docs": [
+        "hardware_requests.md",
+        "employee_onboarding.md",
+        "data_backup_recovery.md",
+        "software_installation.md",
+        "service_level_agreements.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.03197299991734326,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q004",
+      "category": "paraphrased",
+      "query": "How do I request a monitor or a replacement for damaged equipment?",
+      "relevant_docs": [
+        "hardware_requests.md"
+      ],
+      "retrieved_docs": [
+        "hardware_requests.md",
+        "network_outages.md",
+        "remote_work_policy.md",
+        "escalation_procedures.md",
+        "change_management.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.0298571998719126,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q005",
+      "category": "exact_keyword",
+      "query": "GlobalProtect VPN requires a company-managed laptop and times out after 8 hours.",
+      "relevant_docs": [
+        "vpn_access.md"
+      ],
+      "retrieved_docs": [
+        "vpn_access.md",
+        "remote_work_policy.md",
+        "hardware_requests.md",
+        "endpoint_protection.md",
+        "network_outages.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.025464499834924936,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q006",
+      "category": "paraphrased",
+      "query": "Can I use my own computer to reach internal systems from home?",
+      "relevant_docs": [
+        "vpn_access.md",
+        "remote_work_policy.md"
+      ],
+      "retrieved_docs": [
+        "acceptable_use.md",
+        "endpoint_protection.md",
+        "hardware_requests.md",
+        "remote_work_policy.md",
+        "network_outages.md"
+      ],
+      "out_of_domain": false,
+      "rejected": true,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.016671599820256233,
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.5,
+      "mrr": 0.25,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q007",
+      "category": "exact_keyword",
+      "query": "Non-catalog software requires a security review that takes 2-3 business days.",
+      "relevant_docs": [
+        "software_installation.md"
+      ],
+      "retrieved_docs": [
+        "software_installation.md",
+        "hardware_requests.md",
+        "access_permissions.md",
+        "employee_onboarding.md",
+        "data_backup_recovery.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.019217800116166472,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q008",
+      "category": "paraphrased",
+      "query": "How can I get a new application installed if it is not in the approved catalog?",
+      "relevant_docs": [
+        "software_installation.md"
+      ],
+      "retrieved_docs": [
+        "software_installation.md",
+        "hardware_requests.md",
+        "change_management.md",
+        "employee_onboarding.md",
+        "endpoint_protection.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.01743280002847314,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q009",
+      "category": "exact_keyword",
+      "query": "Managed devices require disk encryption, endpoint protection, updates, and MFA.",
+      "relevant_docs": [
+        "cybersecurity_baseline.md"
+      ],
+      "retrieved_docs": [
+        "endpoint_protection.md",
+        "acceptable_use.md",
+        "cybersecurity_baseline.md",
+        "employee_onboarding.md",
+        "hardware_requests.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.0179494998883456,
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.3333333333333333,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q010",
+      "category": "paraphrased",
+      "query": "What security controls must remain enabled on a company computer?",
+      "relevant_docs": [
+        "cybersecurity_baseline.md",
+        "endpoint_protection.md"
+      ],
+      "retrieved_docs": [
+        "acceptable_use.md",
+        "endpoint_protection.md",
+        "cybersecurity_baseline.md",
+        "access_permissions.md",
+        "employee_onboarding.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.014555800007656217,
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q011",
+      "category": "exact_keyword",
+      "query": "Report phishing with the mail client's Report Phishing action; do not click links.",
+      "relevant_docs": [
+        "phishing_response.md"
+      ],
+      "retrieved_docs": [
+        "phishing_response.md",
+        "email_troubleshooting.md",
+        "cybersecurity_baseline.md",
+        "acceptable_use.md",
+        "data_classification.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.017010800074785948,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q012",
+      "category": "paraphrased",
+      "query": "I entered my password after following a suspicious email link. What should I do?",
+      "relevant_docs": [
+        "phishing_response.md",
+        "password_policy.md"
+      ],
+      "retrieved_docs": [
+        "phishing_response.md",
+        "cybersecurity_baseline.md",
+        "email_troubleshooting.md",
+        "password_policy.md",
+        "acceptable_use.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.01897080009803176,
+      "recall_at_1": 0.5,
+      "recall_at_3": 0.5,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q013",
+      "category": "exact_keyword",
+      "query": "Hiring managers submit onboarding requests at least 5 business days before start.",
+      "relevant_docs": [
+        "employee_onboarding.md"
+      ],
+      "retrieved_docs": [
+        "employee_onboarding.md",
+        "hardware_requests.md",
+        "software_installation.md",
+        "employee_offboarding.md",
+        "service_level_agreements.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.017501600086688995,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q014",
+      "category": "paraphrased",
+      "query": "When should IT receive the new hire setup details and how quickly is a laptop ready?",
+      "relevant_docs": [
+        "employee_onboarding.md",
+        "hardware_requests.md"
+      ],
+      "retrieved_docs": [
+        "hardware_requests.md",
+        "employee_onboarding.md",
+        "software_installation.md",
+        "service_level_agreements.md",
+        "employee_offboarding.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.020807299995794892,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q015",
+      "category": "exact_keyword",
+      "query": "Urgent employee offboarding disables access and revokes sessions within 15 minutes.",
+      "relevant_docs": [
+        "employee_offboarding.md"
+      ],
+      "retrieved_docs": [
+        "employee_offboarding.md",
+        "access_permissions.md",
+        "employee_onboarding.md",
+        "cybersecurity_baseline.md",
+        "password_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.017247800016775727,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q016",
+      "category": "paraphrased",
+      "query": "What happens to accounts, active tokens, and company devices when someone leaves?",
+      "relevant_docs": [
+        "employee_offboarding.md"
+      ],
+      "retrieved_docs": [
+        "employee_offboarding.md",
+        "acceptable_use.md",
+        "employee_onboarding.md",
+        "access_permissions.md",
+        "data_backup_recovery.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.021745699923485518,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q017",
+      "category": "exact_keyword",
+      "query": "Privileged access is time-limited, normally no longer than 1 hour, and requires MFA.",
+      "relevant_docs": [
+        "access_permissions.md"
+      ],
+      "retrieved_docs": [
+        "access_permissions.md",
+        "employee_onboarding.md",
+        "password_policy.md",
+        "employee_offboarding.md",
+        "hardware_requests.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.01955409999936819,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q018",
+      "category": "paraphrased",
+      "query": "Who approves elevated access and how often are user permissions reviewed?",
+      "relevant_docs": [
+        "access_permissions.md"
+      ],
+      "retrieved_docs": [
+        "access_permissions.md",
+        "software_installation.md",
+        "employee_onboarding.md",
+        "hardware_requests.md",
+        "acceptable_use.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.019050899893045425,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q019",
+      "category": "exact_keyword",
+      "query": "For email sync failure, check network, status dashboard, mailbox quota, and client version.",
+      "relevant_docs": [
+        "email_troubleshooting.md"
+      ],
+      "retrieved_docs": [
+        "email_troubleshooting.md",
+        "phishing_response.md",
+        "data_backup_recovery.md",
+        "network_outages.md",
+        "remote_work_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.019602800020948052,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q020",
+      "category": "paraphrased",
+      "query": "Webmail works but my desktop mail app will not sync. What checks are recommended?",
+      "relevant_docs": [
+        "email_troubleshooting.md"
+      ],
+      "retrieved_docs": [
+        "email_troubleshooting.md",
+        "phishing_response.md",
+        "remote_work_policy.md",
+        "software_installation.md",
+        "password_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.0205763999838382,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q021",
+      "category": "exact_keyword",
+      "query": "Check the Systems Status Dashboard before diagnosing a company network outage.",
+      "relevant_docs": [
+        "network_outages.md"
+      ],
+      "retrieved_docs": [
+        "network_outages.md",
+        "remote_work_policy.md",
+        "email_troubleshooting.md",
+        "vpn_access.md",
+        "cybersecurity_baseline.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.01913050003349781,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q022",
+      "category": "paraphrased",
+      "query": "Several colleagues at my office lost connectivity. What information should I report?",
+      "relevant_docs": [
+        "network_outages.md"
+      ],
+      "retrieved_docs": [
+        "network_outages.md",
+        "remote_work_policy.md",
+        "cybersecurity_baseline.md",
+        "acceptable_use.md",
+        "vpn_access.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.02286410005763173,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q023",
+      "category": "exact_keyword",
+      "query": "Priority 1 is a critical business-wide outage or severe active security event.",
+      "relevant_docs": [
+        "incident_management.md"
+      ],
+      "retrieved_docs": [
+        "incident_management.md",
+        "service_level_agreements.md",
+        "escalation_procedures.md",
+        "network_outages.md",
+        "change_management.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.015379199991002679,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q024",
+      "category": "paraphrased",
+      "query": "How are IT incidents prioritized and how often are critical incidents updated?",
+      "relevant_docs": [
+        "incident_management.md",
+        "service_level_agreements.md"
+      ],
+      "retrieved_docs": [
+        "incident_management.md",
+        "service_level_agreements.md",
+        "escalation_procedures.md",
+        "change_management.md",
+        "network_outages.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.014853200176730752,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q025",
+      "category": "exact_keyword",
+      "query": "Priority 1 initial response target is 15 minutes; Priority 4 target is 3 business days.",
+      "relevant_docs": [
+        "service_level_agreements.md"
+      ],
+      "retrieved_docs": [
+        "service_level_agreements.md",
+        "incident_management.md",
+        "escalation_procedures.md",
+        "hardware_requests.md",
+        "data_backup_recovery.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.019244400085881352,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q026",
+      "category": "paraphrased",
+      "query": "What are the service desk's first-response goals for major and routine issues?",
+      "relevant_docs": [
+        "service_level_agreements.md"
+      ],
+      "retrieved_docs": [
+        "service_level_agreements.md",
+        "escalation_procedures.md",
+        "incident_management.md",
+        "change_management.md",
+        "hardware_requests.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.01910809986293316,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q027",
+      "category": "exact_keyword",
+      "query": "Nightly backups are retained 30 days with a 24-hour recovery point target.",
+      "relevant_docs": [
+        "data_backup_recovery.md"
+      ],
+      "retrieved_docs": [
+        "data_backup_recovery.md",
+        "employee_offboarding.md",
+        "password_policy.md",
+        "service_level_agreements.md",
+        "cybersecurity_baseline.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.015620700083673,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q028",
+      "category": "paraphrased",
+      "query": "Can IT restore a missing file, and what are the backup recovery targets?",
+      "relevant_docs": [
+        "data_backup_recovery.md"
+      ],
+      "retrieved_docs": [
+        "data_backup_recovery.md",
+        "service_level_agreements.md",
+        "network_outages.md",
+        "escalation_procedures.md",
+        "incident_management.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.019760199822485447,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q029",
+      "category": "exact_keyword",
+      "query": "Escalate immediately through the incident hotline for a suspected security compromise.",
+      "relevant_docs": [
+        "escalation_procedures.md"
+      ],
+      "retrieved_docs": [
+        "escalation_procedures.md",
+        "incident_management.md",
+        "service_level_agreements.md",
+        "network_outages.md",
+        "cybersecurity_baseline.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.018375699874013662,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q030",
+      "category": "paraphrased",
+      "query": "My urgent issue has no response. How should I get it in front of an incident lead?",
+      "relevant_docs": [
+        "escalation_procedures.md"
+      ],
+      "retrieved_docs": [
+        "escalation_procedures.md",
+        "incident_management.md",
+        "service_level_agreements.md",
+        "network_outages.md",
+        "phishing_response.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.021308799972757697,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q031",
+      "category": "exact_keyword",
+      "query": "Do not share company accounts or bypass security controls under acceptable use.",
+      "relevant_docs": [
+        "acceptable_use.md"
+      ],
+      "retrieved_docs": [
+        "acceptable_use.md",
+        "access_permissions.md",
+        "cybersecurity_baseline.md",
+        "password_policy.md",
+        "endpoint_protection.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.016321799950674176,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q032",
+      "category": "paraphrased",
+      "query": "May I forward company information to my personal email for convenience?",
+      "relevant_docs": [
+        "acceptable_use.md",
+        "data_classification.md"
+      ],
+      "retrieved_docs": [
+        "data_classification.md",
+        "acceptable_use.md",
+        "email_troubleshooting.md",
+        "phishing_response.md",
+        "software_installation.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.029525999911129475,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q033",
+      "category": "exact_keyword",
+      "query": "Remote employees must use a managed encrypted device and company VPN.",
+      "relevant_docs": [
+        "remote_work_policy.md"
+      ],
+      "retrieved_docs": [
+        "remote_work_policy.md",
+        "vpn_access.md",
+        "acceptable_use.md",
+        "cybersecurity_baseline.md",
+        "employee_onboarding.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.02920389990322292,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q034",
+      "category": "paraphrased",
+      "query": "What are the rules for secure work from a home or public location?",
+      "relevant_docs": [
+        "remote_work_policy.md",
+        "vpn_access.md"
+      ],
+      "retrieved_docs": [
+        "remote_work_policy.md",
+        "acceptable_use.md",
+        "data_classification.md",
+        "access_permissions.md",
+        "cybersecurity_baseline.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.026454699924215674,
+      "recall_at_1": 0.5,
+      "recall_at_3": 0.5,
+      "recall_at_5": 0.5,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q035",
+      "category": "exact_keyword",
+      "query": "Production changes need an owner, risk, validation plan, rollback plan, and approval.",
+      "relevant_docs": [
+        "change_management.md"
+      ],
+      "retrieved_docs": [
+        "change_management.md",
+        "software_installation.md",
+        "incident_management.md",
+        "hardware_requests.md",
+        "acceptable_use.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.016346999909728765,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q036",
+      "category": "paraphrased",
+      "query": "What must be documented before changing a shared service or network system?",
+      "relevant_docs": [
+        "change_management.md"
+      ],
+      "retrieved_docs": [
+        "change_management.md",
+        "network_outages.md",
+        "acceptable_use.md",
+        "access_permissions.md",
+        "endpoint_protection.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.015930899884551764,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q037",
+      "category": "exact_keyword",
+      "query": "Lost or stolen laptops must be reported immediately so IT can revoke sessions.",
+      "relevant_docs": [
+        "endpoint_protection.md"
+      ],
+      "retrieved_docs": [
+        "employee_offboarding.md",
+        "acceptable_use.md",
+        "hardware_requests.md",
+        "cybersecurity_baseline.md",
+        "endpoint_protection.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.021808800054714084,
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.2,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q038",
+      "category": "paraphrased",
+      "query": "What should I do if endpoint protection reports malware or my device is missing?",
+      "relevant_docs": [
+        "endpoint_protection.md",
+        "cybersecurity_baseline.md"
+      ],
+      "retrieved_docs": [
+        "endpoint_protection.md",
+        "cybersecurity_baseline.md",
+        "software_installation.md",
+        "phishing_response.md",
+        "remote_work_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.01941639999859035,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q039",
+      "category": "exact_keyword",
+      "query": "Restricted data must not be sent through ordinary email or public file-sharing links.",
+      "relevant_docs": [
+        "data_classification.md"
+      ],
+      "retrieved_docs": [
+        "data_classification.md",
+        "acceptable_use.md",
+        "access_permissions.md",
+        "email_troubleshooting.md",
+        "endpoint_protection.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.017825100105255842,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q040",
+      "category": "paraphrased",
+      "query": "How should confidential or restricted business records be shared and stored?",
+      "relevant_docs": [
+        "data_classification.md"
+      ],
+      "retrieved_docs": [
+        "data_classification.md",
+        "acceptable_use.md",
+        "access_permissions.md",
+        "data_backup_recovery.md",
+        "employee_offboarding.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.015692499931901693,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q041",
+      "category": "multi_document",
+      "query": "A new employee needs a laptop, account, MFA, and role-based system access. What policies apply?",
+      "relevant_docs": [
+        "employee_onboarding.md",
+        "hardware_requests.md",
+        "access_permissions.md",
+        "cybersecurity_baseline.md"
+      ],
+      "retrieved_docs": [
+        "employee_onboarding.md",
+        "acceptable_use.md",
+        "access_permissions.md",
+        "hardware_requests.md",
+        "cybersecurity_baseline.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.018844099948182702,
+      "recall_at_1": 0.25,
+      "recall_at_3": 0.5,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.8
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q042",
+      "category": "multi_document",
+      "query": "I clicked a phishing link and entered my password. How do I report it and secure the account?",
+      "relevant_docs": [
+        "phishing_response.md",
+        "password_policy.md",
+        "incident_management.md"
+      ],
+      "retrieved_docs": [
+        "phishing_response.md",
+        "cybersecurity_baseline.md",
+        "password_policy.md",
+        "email_troubleshooting.md",
+        "acceptable_use.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.0170845000538975,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 0.6666666666666666,
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q043",
+      "category": "multi_document",
+      "query": "My remote VPN is failing and the status page may show a network outage. What should I check?",
+      "relevant_docs": [
+        "vpn_access.md",
+        "remote_work_policy.md",
+        "network_outages.md"
+      ],
+      "retrieved_docs": [
+        "vpn_access.md",
+        "network_outages.md",
+        "remote_work_policy.md",
+        "email_troubleshooting.md",
+        "change_management.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.02195910015143454,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q044",
+      "category": "multi_document",
+      "query": "A new hire needs an unapproved application and extra system permissions. What approvals are required?",
+      "relevant_docs": [
+        "employee_onboarding.md",
+        "software_installation.md",
+        "access_permissions.md"
+      ],
+      "retrieved_docs": [
+        "software_installation.md",
+        "employee_onboarding.md",
+        "access_permissions.md",
+        "data_classification.md",
+        "change_management.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.021488300058990717,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q045",
+      "category": "multi_document",
+      "query": "For a business-wide network outage, what priority, response target, and update process apply?",
+      "relevant_docs": [
+        "network_outages.md",
+        "incident_management.md",
+        "service_level_agreements.md"
+      ],
+      "retrieved_docs": [
+        "network_outages.md",
+        "service_level_agreements.md",
+        "incident_management.md",
+        "escalation_procedures.md",
+        "change_management.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.020385599927976727,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q046",
+      "category": "multi_document",
+      "query": "A confidential file is missing after accidental deletion. What recovery and incident policies apply?",
+      "relevant_docs": [
+        "data_backup_recovery.md",
+        "data_classification.md",
+        "incident_management.md"
+      ],
+      "retrieved_docs": [
+        "data_backup_recovery.md",
+        "data_classification.md",
+        "acceptable_use.md",
+        "cybersecurity_baseline.md",
+        "employee_offboarding.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.024069200037047267,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 0.6666666666666666,
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q047",
+      "category": "multi_document",
+      "query": "When an employee leaves, how are access removed and assigned hardware returned?",
+      "relevant_docs": [
+        "employee_offboarding.md",
+        "access_permissions.md",
+        "hardware_requests.md"
+      ],
+      "retrieved_docs": [
+        "employee_offboarding.md",
+        "employee_onboarding.md",
+        "access_permissions.md",
+        "hardware_requests.md",
+        "acceptable_use.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.016982999863103032,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 0.6666666666666666,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q048",
+      "category": "multi_document",
+      "query": "How do privileged account requests use least privilege, approvals, and multi-factor authentication?",
+      "relevant_docs": [
+        "access_permissions.md",
+        "cybersecurity_baseline.md"
+      ],
+      "retrieved_docs": [
+        "access_permissions.md",
+        "employee_onboarding.md",
+        "password_policy.md",
+        "acceptable_use.md",
+        "software_installation.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.018829699838533998,
+      "recall_at_1": 0.5,
+      "recall_at_3": 0.5,
+      "recall_at_5": 0.5,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q049",
+      "category": "multi_document",
+      "query": "My email client is failing and I suspect the message that caused it is phishing. What should I do?",
+      "relevant_docs": [
+        "email_troubleshooting.md",
+        "phishing_response.md"
+      ],
+      "retrieved_docs": [
+        "phishing_response.md",
+        "email_troubleshooting.md",
+        "cybersecurity_baseline.md",
+        "remote_work_policy.md",
+        "acceptable_use.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.020263300044462085,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q050",
+      "category": "multi_document",
+      "query": "A Priority 2 network ticket missed its update target. Which escalation and SLA rules apply?",
+      "relevant_docs": [
+        "network_outages.md",
+        "escalation_procedures.md",
+        "service_level_agreements.md"
+      ],
+      "retrieved_docs": [
+        "service_level_agreements.md",
+        "escalation_procedures.md",
+        "incident_management.md",
+        "network_outages.md",
+        "change_management.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.018866700120270252,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 0.6666666666666666,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q051",
+      "category": "multi_document",
+      "query": "An emergency production fix is needed during a service incident. What change and incident process applies?",
+      "relevant_docs": [
+        "change_management.md",
+        "incident_management.md"
+      ],
+      "retrieved_docs": [
+        "incident_management.md",
+        "change_management.md",
+        "escalation_procedures.md",
+        "service_level_agreements.md",
+        "network_outages.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.01796180009841919,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q052",
+      "category": "multi_document",
+      "query": "A lost laptop may contain restricted information. Which response policies should be followed?",
+      "relevant_docs": [
+        "endpoint_protection.md",
+        "data_classification.md",
+        "incident_management.md"
+      ],
+      "retrieved_docs": [
+        "endpoint_protection.md",
+        "acceptable_use.md",
+        "data_classification.md",
+        "hardware_requests.md",
+        "cybersecurity_baseline.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.01680399989709258,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 0.6666666666666666,
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q053",
+      "category": "multi_document",
+      "query": "What are the rules for securing confidential data while working remotely and using company systems?",
+      "relevant_docs": [
+        "remote_work_policy.md",
+        "acceptable_use.md",
+        "data_classification.md"
+      ],
+      "retrieved_docs": [
+        "data_classification.md",
+        "acceptable_use.md",
+        "remote_work_policy.md",
+        "cybersecurity_baseline.md",
+        "vpn_access.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.016088000033050776,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q054",
+      "category": "out_of_domain",
+      "query": "What is the best recipe for sourdough bread?",
+      "relevant_docs": [],
+      "retrieved_docs": [
+        "software_installation.md",
+        "employee_onboarding.md",
+        "employee_offboarding.md",
+        "data_backup_recovery.md",
+        "incident_management.md"
+      ],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.015070399967953563,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q055",
+      "category": "out_of_domain",
+      "query": "Who won the last international cricket championship?",
+      "relevant_docs": [],
+      "retrieved_docs": [
+        "endpoint_protection.md",
+        "email_troubleshooting.md",
+        "software_installation.md",
+        "cybersecurity_baseline.md",
+        "remote_work_policy.md"
+      ],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.021107800072059035,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q056",
+      "category": "out_of_domain",
+      "query": "How do I prune a lemon tree in early spring?",
+      "relevant_docs": [],
+      "retrieved_docs": [
+        "hardware_requests.md",
+        "data_backup_recovery.md",
+        "software_installation.md",
+        "employee_offboarding.md",
+        "password_policy.md"
+      ],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.017010799841955304,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q057",
+      "category": "out_of_domain",
+      "query": "Recommend a weekend itinerary for visiting Kyoto temples.",
+      "relevant_docs": [],
+      "retrieved_docs": [
+        "hardware_requests.md",
+        "employee_offboarding.md",
+        "vpn_access.md",
+        "network_outages.md",
+        "escalation_procedures.md"
+      ],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.015334299998357892,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q058",
+      "category": "out_of_domain",
+      "query": "Explain how to tune a guitar by ear.",
+      "relevant_docs": [],
+      "retrieved_docs": [
+        "password_policy.md",
+        "change_management.md",
+        "employee_onboarding.md",
+        "service_level_agreements.md",
+        "software_installation.md"
+      ],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.012869099853560328,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q059",
+      "category": "out_of_domain",
+      "query": "What is the current exchange rate between euros and yen?",
+      "relevant_docs": [],
+      "retrieved_docs": [
+        "remote_work_policy.md",
+        "vpn_access.md",
+        "escalation_procedures.md",
+        "access_permissions.md",
+        "endpoint_protection.md"
+      ],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.015866699861362576,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "semantic",
+      "question_id": "q060",
+      "category": "out_of_domain",
+      "query": "What are the rules of chess castling?",
+      "relevant_docs": [],
+      "retrieved_docs": [
+        "employee_offboarding.md",
+        "escalation_procedures.md",
+        "service_level_agreements.md",
+        "access_permissions.md",
+        "employee_onboarding.md"
+      ],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.014180899830535054,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q001",
+      "category": "exact_keyword",
+      "query": "Password expires every 90 days and must be at least 12 characters.",
+      "relevant_docs": [
+        "password_policy.md"
+      ],
+      "retrieved_docs": [
+        "password_policy.md",
+        "cybersecurity_baseline.md",
+        "access_permissions.md",
+        "employee_offboarding.md",
+        "employee_onboarding.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.015935700153931975,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q002",
+      "category": "paraphrased",
+      "query": "What password rules apply, including password history and forgotten-password resets?",
+      "relevant_docs": [
+        "password_policy.md"
+      ],
+      "retrieved_docs": [
+        "password_policy.md",
+        "cybersecurity_baseline.md",
+        "data_backup_recovery.md",
+        "employee_onboarding.md",
+        "access_permissions.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.016100400127470493,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q003",
+      "category": "exact_keyword",
+      "query": "Standard laptop with 16GB RAM and 512GB SSD is delivered within 3 business days.",
+      "relevant_docs": [
+        "hardware_requests.md"
+      ],
+      "retrieved_docs": [
+        "hardware_requests.md",
+        "employee_onboarding.md",
+        "service_level_agreements.md",
+        "software_installation.md",
+        "data_backup_recovery.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.02484799991361797,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q004",
+      "category": "paraphrased",
+      "query": "How do I request a monitor or a replacement for damaged equipment?",
+      "relevant_docs": [
+        "hardware_requests.md"
+      ],
+      "retrieved_docs": [
+        "hardware_requests.md",
+        "network_outages.md",
+        "escalation_procedures.md",
+        "acceptable_use.md",
+        "change_management.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.021010000025853515,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q005",
+      "category": "exact_keyword",
+      "query": "GlobalProtect VPN requires a company-managed laptop and times out after 8 hours.",
+      "relevant_docs": [
+        "vpn_access.md"
+      ],
+      "retrieved_docs": [
+        "vpn_access.md",
+        "remote_work_policy.md",
+        "employee_onboarding.md",
+        "hardware_requests.md",
+        "network_outages.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.013631500070914626,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q006",
+      "category": "paraphrased",
+      "query": "Can I use my own computer to reach internal systems from home?",
+      "relevant_docs": [
+        "vpn_access.md",
+        "remote_work_policy.md"
+      ],
+      "retrieved_docs": [
+        "acceptable_use.md",
+        "remote_work_policy.md",
+        "employee_onboarding.md",
+        "endpoint_protection.md",
+        "vpn_access.md"
+      ],
+      "out_of_domain": false,
+      "rejected": true,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.015571500174701214,
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.5,
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q007",
+      "category": "exact_keyword",
+      "query": "Non-catalog software requires a security review that takes 2-3 business days.",
+      "relevant_docs": [
+        "software_installation.md"
+      ],
+      "retrieved_docs": [
+        "software_installation.md",
+        "hardware_requests.md",
+        "access_permissions.md",
+        "employee_onboarding.md",
+        "service_level_agreements.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.013296799967065454,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q008",
+      "category": "paraphrased",
+      "query": "How can I get a new application installed if it is not in the approved catalog?",
+      "relevant_docs": [
+        "software_installation.md"
+      ],
+      "retrieved_docs": [
+        "software_installation.md",
+        "hardware_requests.md",
+        "employee_onboarding.md",
+        "endpoint_protection.md",
+        "service_level_agreements.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.021943500032648444,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q009",
+      "category": "exact_keyword",
+      "query": "Managed devices require disk encryption, endpoint protection, updates, and MFA.",
+      "relevant_docs": [
+        "cybersecurity_baseline.md"
+      ],
+      "retrieved_docs": [
+        "endpoint_protection.md",
+        "cybersecurity_baseline.md",
+        "employee_onboarding.md",
+        "software_installation.md",
+        "remote_work_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.016186899971216917,
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q010",
+      "category": "paraphrased",
+      "query": "What security controls must remain enabled on a company computer?",
+      "relevant_docs": [
+        "cybersecurity_baseline.md",
+        "endpoint_protection.md"
+      ],
+      "retrieved_docs": [
+        "endpoint_protection.md",
+        "acceptable_use.md",
+        "cybersecurity_baseline.md",
+        "access_permissions.md",
+        "data_classification.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.014638700056821108,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q011",
+      "category": "exact_keyword",
+      "query": "Report phishing with the mail client's Report Phishing action; do not click links.",
+      "relevant_docs": [
+        "phishing_response.md"
+      ],
+      "retrieved_docs": [
+        "phishing_response.md",
+        "email_troubleshooting.md",
+        "cybersecurity_baseline.md",
+        "data_classification.md",
+        "acceptable_use.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.02284149988554418,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q012",
+      "category": "paraphrased",
+      "query": "I entered my password after following a suspicious email link. What should I do?",
+      "relevant_docs": [
+        "phishing_response.md",
+        "password_policy.md"
+      ],
+      "retrieved_docs": [
+        "phishing_response.md",
+        "cybersecurity_baseline.md",
+        "email_troubleshooting.md",
+        "password_policy.md",
+        "acceptable_use.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.023825899930670857,
+      "recall_at_1": 0.5,
+      "recall_at_3": 0.5,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q013",
+      "category": "exact_keyword",
+      "query": "Hiring managers submit onboarding requests at least 5 business days before start.",
+      "relevant_docs": [
+        "employee_onboarding.md"
+      ],
+      "retrieved_docs": [
+        "employee_onboarding.md",
+        "hardware_requests.md",
+        "employee_offboarding.md",
+        "software_installation.md",
+        "escalation_procedures.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.018098700093105435,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q014",
+      "category": "paraphrased",
+      "query": "When should IT receive the new hire setup details and how quickly is a laptop ready?",
+      "relevant_docs": [
+        "employee_onboarding.md",
+        "hardware_requests.md"
+      ],
+      "retrieved_docs": [
+        "hardware_requests.md",
+        "employee_onboarding.md",
+        "service_level_agreements.md",
+        "vpn_access.md",
+        "employee_offboarding.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.030632699839770794,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q015",
+      "category": "exact_keyword",
+      "query": "Urgent employee offboarding disables access and revokes sessions within 15 minutes.",
+      "relevant_docs": [
+        "employee_offboarding.md"
+      ],
+      "retrieved_docs": [
+        "employee_offboarding.md",
+        "access_permissions.md",
+        "employee_onboarding.md",
+        "hardware_requests.md",
+        "password_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.02672830014489591,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q016",
+      "category": "paraphrased",
+      "query": "What happens to accounts, active tokens, and company devices when someone leaves?",
+      "relevant_docs": [
+        "employee_offboarding.md"
+      ],
+      "retrieved_docs": [
+        "acceptable_use.md",
+        "employee_offboarding.md",
+        "access_permissions.md",
+        "data_backup_recovery.md",
+        "endpoint_protection.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.023366300156340003,
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q017",
+      "category": "exact_keyword",
+      "query": "Privileged access is time-limited, normally no longer than 1 hour, and requires MFA.",
+      "relevant_docs": [
+        "access_permissions.md"
+      ],
+      "retrieved_docs": [
+        "access_permissions.md",
+        "employee_onboarding.md",
+        "vpn_access.md",
+        "employee_offboarding.md",
+        "service_level_agreements.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.02221069997176528,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q018",
+      "category": "paraphrased",
+      "query": "Who approves elevated access and how often are user permissions reviewed?",
+      "relevant_docs": [
+        "access_permissions.md"
+      ],
+      "retrieved_docs": [
+        "access_permissions.md",
+        "employee_onboarding.md",
+        "software_installation.md",
+        "vpn_access.md",
+        "acceptable_use.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.012412599986419082,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q019",
+      "category": "exact_keyword",
+      "query": "For email sync failure, check network, status dashboard, mailbox quota, and client version.",
+      "relevant_docs": [
+        "email_troubleshooting.md"
+      ],
+      "retrieved_docs": [
+        "email_troubleshooting.md",
+        "network_outages.md",
+        "remote_work_policy.md",
+        "vpn_access.md",
+        "change_management.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.024911699816584587,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q020",
+      "category": "paraphrased",
+      "query": "Webmail works but my desktop mail app will not sync. What checks are recommended?",
+      "relevant_docs": [
+        "email_troubleshooting.md"
+      ],
+      "retrieved_docs": [
+        "email_troubleshooting.md",
+        "phishing_response.md",
+        "password_policy.md",
+        "remote_work_policy.md",
+        "vpn_access.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.014677299885079265,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q021",
+      "category": "exact_keyword",
+      "query": "Check the Systems Status Dashboard before diagnosing a company network outage.",
+      "relevant_docs": [
+        "network_outages.md"
+      ],
+      "retrieved_docs": [
+        "network_outages.md",
+        "remote_work_policy.md",
+        "vpn_access.md",
+        "email_troubleshooting.md",
+        "change_management.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.021627299953252077,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q022",
+      "category": "paraphrased",
+      "query": "Several colleagues at my office lost connectivity. What information should I report?",
+      "relevant_docs": [
+        "network_outages.md"
+      ],
+      "retrieved_docs": [
+        "network_outages.md",
+        "remote_work_policy.md",
+        "cybersecurity_baseline.md",
+        "acceptable_use.md",
+        "vpn_access.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.017442400101572275,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q023",
+      "category": "exact_keyword",
+      "query": "Priority 1 is a critical business-wide outage or severe active security event.",
+      "relevant_docs": [
+        "incident_management.md"
+      ],
+      "retrieved_docs": [
+        "incident_management.md",
+        "network_outages.md",
+        "service_level_agreements.md",
+        "escalation_procedures.md",
+        "access_permissions.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.018861199961975217,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q024",
+      "category": "paraphrased",
+      "query": "How are IT incidents prioritized and how often are critical incidents updated?",
+      "relevant_docs": [
+        "incident_management.md",
+        "service_level_agreements.md"
+      ],
+      "retrieved_docs": [
+        "incident_management.md",
+        "service_level_agreements.md",
+        "network_outages.md",
+        "escalation_procedures.md",
+        "endpoint_protection.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.016285300021991134,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q025",
+      "category": "exact_keyword",
+      "query": "Priority 1 initial response target is 15 minutes; Priority 4 target is 3 business days.",
+      "relevant_docs": [
+        "service_level_agreements.md"
+      ],
+      "retrieved_docs": [
+        "service_level_agreements.md",
+        "incident_management.md",
+        "escalation_procedures.md",
+        "data_backup_recovery.md",
+        "hardware_requests.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.021953900111839175,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q026",
+      "category": "paraphrased",
+      "query": "What are the service desk's first-response goals for major and routine issues?",
+      "relevant_docs": [
+        "service_level_agreements.md"
+      ],
+      "retrieved_docs": [
+        "escalation_procedures.md",
+        "incident_management.md",
+        "service_level_agreements.md",
+        "hardware_requests.md",
+        "data_backup_recovery.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.02295930008403957,
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.3333333333333333,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q027",
+      "category": "exact_keyword",
+      "query": "Nightly backups are retained 30 days with a 24-hour recovery point target.",
+      "relevant_docs": [
+        "data_backup_recovery.md"
+      ],
+      "retrieved_docs": [
+        "data_backup_recovery.md",
+        "service_level_agreements.md",
+        "password_policy.md",
+        "hardware_requests.md",
+        "cybersecurity_baseline.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.018990500131621957,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q028",
+      "category": "paraphrased",
+      "query": "Can IT restore a missing file, and what are the backup recovery targets?",
+      "relevant_docs": [
+        "data_backup_recovery.md"
+      ],
+      "retrieved_docs": [
+        "data_backup_recovery.md",
+        "service_level_agreements.md",
+        "employee_offboarding.md",
+        "network_outages.md",
+        "hardware_requests.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.016107100062072277,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q029",
+      "category": "exact_keyword",
+      "query": "Escalate immediately through the incident hotline for a suspected security compromise.",
+      "relevant_docs": [
+        "escalation_procedures.md"
+      ],
+      "retrieved_docs": [
+        "escalation_procedures.md",
+        "network_outages.md",
+        "cybersecurity_baseline.md",
+        "service_level_agreements.md",
+        "incident_management.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.017144100042060018,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q030",
+      "category": "paraphrased",
+      "query": "My urgent issue has no response. How should I get it in front of an incident lead?",
+      "relevant_docs": [
+        "escalation_procedures.md"
+      ],
+      "retrieved_docs": [
+        "escalation_procedures.md",
+        "incident_management.md",
+        "service_level_agreements.md",
+        "network_outages.md",
+        "phishing_response.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.014812899986281991,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q031",
+      "category": "exact_keyword",
+      "query": "Do not share company accounts or bypass security controls under acceptable use.",
+      "relevant_docs": [
+        "acceptable_use.md"
+      ],
+      "retrieved_docs": [
+        "acceptable_use.md",
+        "cybersecurity_baseline.md",
+        "endpoint_protection.md",
+        "data_classification.md",
+        "access_permissions.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.019201500108465552,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q032",
+      "category": "paraphrased",
+      "query": "May I forward company information to my personal email for convenience?",
+      "relevant_docs": [
+        "acceptable_use.md",
+        "data_classification.md"
+      ],
+      "retrieved_docs": [
+        "acceptable_use.md",
+        "data_classification.md",
+        "email_troubleshooting.md",
+        "phishing_response.md",
+        "software_installation.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.014056399930268526,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q033",
+      "category": "exact_keyword",
+      "query": "Remote employees must use a managed encrypted device and company VPN.",
+      "relevant_docs": [
+        "remote_work_policy.md"
+      ],
+      "retrieved_docs": [
+        "remote_work_policy.md",
+        "vpn_access.md",
+        "endpoint_protection.md",
+        "cybersecurity_baseline.md",
+        "acceptable_use.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.01847989996895194,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q034",
+      "category": "paraphrased",
+      "query": "What are the rules for secure work from a home or public location?",
+      "relevant_docs": [
+        "remote_work_policy.md",
+        "vpn_access.md"
+      ],
+      "retrieved_docs": [
+        "remote_work_policy.md",
+        "data_classification.md",
+        "acceptable_use.md",
+        "data_backup_recovery.md",
+        "password_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.018397900043055415,
+      "recall_at_1": 0.5,
+      "recall_at_3": 0.5,
+      "recall_at_5": 0.5,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q035",
+      "category": "exact_keyword",
+      "query": "Production changes need an owner, risk, validation plan, rollback plan, and approval.",
+      "relevant_docs": [
+        "change_management.md"
+      ],
+      "retrieved_docs": [
+        "change_management.md",
+        "incident_management.md",
+        "software_installation.md",
+        "endpoint_protection.md",
+        "acceptable_use.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.01708829985000193,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q036",
+      "category": "paraphrased",
+      "query": "What must be documented before changing a shared service or network system?",
+      "relevant_docs": [
+        "change_management.md"
+      ],
+      "retrieved_docs": [
+        "change_management.md",
+        "access_permissions.md",
+        "network_outages.md",
+        "endpoint_protection.md",
+        "password_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.019181699957698584,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q037",
+      "category": "exact_keyword",
+      "query": "Lost or stolen laptops must be reported immediately so IT can revoke sessions.",
+      "relevant_docs": [
+        "endpoint_protection.md"
+      ],
+      "retrieved_docs": [
+        "employee_offboarding.md",
+        "hardware_requests.md",
+        "endpoint_protection.md",
+        "cybersecurity_baseline.md",
+        "remote_work_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.017724599922075868,
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.3333333333333333,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q038",
+      "category": "paraphrased",
+      "query": "What should I do if endpoint protection reports malware or my device is missing?",
+      "relevant_docs": [
+        "endpoint_protection.md",
+        "cybersecurity_baseline.md"
+      ],
+      "retrieved_docs": [
+        "endpoint_protection.md",
+        "phishing_response.md",
+        "cybersecurity_baseline.md",
+        "remote_work_policy.md",
+        "software_installation.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.0149789999704808,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q039",
+      "category": "exact_keyword",
+      "query": "Restricted data must not be sent through ordinary email or public file-sharing links.",
+      "relevant_docs": [
+        "data_classification.md"
+      ],
+      "retrieved_docs": [
+        "data_classification.md",
+        "email_troubleshooting.md",
+        "data_backup_recovery.md",
+        "acceptable_use.md",
+        "phishing_response.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.03812319994904101,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q040",
+      "category": "paraphrased",
+      "query": "How should confidential or restricted business records be shared and stored?",
+      "relevant_docs": [
+        "data_classification.md"
+      ],
+      "retrieved_docs": [
+        "data_classification.md",
+        "acceptable_use.md",
+        "employee_offboarding.md",
+        "software_installation.md",
+        "access_permissions.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.02267750003375113,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q041",
+      "category": "multi_document",
+      "query": "A new employee needs a laptop, account, MFA, and role-based system access. What policies apply?",
+      "relevant_docs": [
+        "employee_onboarding.md",
+        "hardware_requests.md",
+        "access_permissions.md",
+        "cybersecurity_baseline.md"
+      ],
+      "retrieved_docs": [
+        "employee_onboarding.md",
+        "access_permissions.md",
+        "hardware_requests.md",
+        "employee_offboarding.md",
+        "cybersecurity_baseline.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.021956900134682655,
+      "recall_at_1": 0.25,
+      "recall_at_3": 0.75,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.8
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q042",
+      "category": "multi_document",
+      "query": "I clicked a phishing link and entered my password. How do I report it and secure the account?",
+      "relevant_docs": [
+        "phishing_response.md",
+        "password_policy.md",
+        "incident_management.md"
+      ],
+      "retrieved_docs": [
+        "phishing_response.md",
+        "email_troubleshooting.md",
+        "cybersecurity_baseline.md",
+        "password_policy.md",
+        "remote_work_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.01497310004197061,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 0.3333333333333333,
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q043",
+      "category": "multi_document",
+      "query": "My remote VPN is failing and the status page may show a network outage. What should I check?",
+      "relevant_docs": [
+        "vpn_access.md",
+        "remote_work_policy.md",
+        "network_outages.md"
+      ],
+      "retrieved_docs": [
+        "network_outages.md",
+        "vpn_access.md",
+        "remote_work_policy.md",
+        "email_troubleshooting.md",
+        "change_management.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.018949800170958042,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q044",
+      "category": "multi_document",
+      "query": "A new hire needs an unapproved application and extra system permissions. What approvals are required?",
+      "relevant_docs": [
+        "employee_onboarding.md",
+        "software_installation.md",
+        "access_permissions.md"
+      ],
+      "retrieved_docs": [
+        "access_permissions.md",
+        "software_installation.md",
+        "employee_onboarding.md",
+        "hardware_requests.md",
+        "endpoint_protection.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.01720989984460175,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q045",
+      "category": "multi_document",
+      "query": "For a business-wide network outage, what priority, response target, and update process apply?",
+      "relevant_docs": [
+        "network_outages.md",
+        "incident_management.md",
+        "service_level_agreements.md"
+      ],
+      "retrieved_docs": [
+        "network_outages.md",
+        "escalation_procedures.md",
+        "service_level_agreements.md",
+        "incident_management.md",
+        "change_management.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.017189500154927373,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 0.6666666666666666,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q046",
+      "category": "multi_document",
+      "query": "A confidential file is missing after accidental deletion. What recovery and incident policies apply?",
+      "relevant_docs": [
+        "data_backup_recovery.md",
+        "data_classification.md",
+        "incident_management.md"
+      ],
+      "retrieved_docs": [
+        "data_backup_recovery.md",
+        "data_classification.md",
+        "acceptable_use.md",
+        "phishing_response.md",
+        "incident_management.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.022381699876859784,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 0.6666666666666666,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q047",
+      "category": "multi_document",
+      "query": "When an employee leaves, how are access removed and assigned hardware returned?",
+      "relevant_docs": [
+        "employee_offboarding.md",
+        "access_permissions.md",
+        "hardware_requests.md"
+      ],
+      "retrieved_docs": [
+        "employee_offboarding.md",
+        "employee_onboarding.md",
+        "hardware_requests.md",
+        "access_permissions.md",
+        "password_policy.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.01894690003246069,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 0.6666666666666666,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q048",
+      "category": "multi_document",
+      "query": "How do privileged account requests use least privilege, approvals, and multi-factor authentication?",
+      "relevant_docs": [
+        "access_permissions.md",
+        "cybersecurity_baseline.md"
+      ],
+      "retrieved_docs": [
+        "access_permissions.md",
+        "employee_onboarding.md",
+        "software_installation.md",
+        "acceptable_use.md",
+        "cybersecurity_baseline.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.01698229997418821,
+      "recall_at_1": 0.5,
+      "recall_at_3": 0.5,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q049",
+      "category": "multi_document",
+      "query": "My email client is failing and I suspect the message that caused it is phishing. What should I do?",
+      "relevant_docs": [
+        "email_troubleshooting.md",
+        "phishing_response.md"
+      ],
+      "retrieved_docs": [
+        "phishing_response.md",
+        "email_troubleshooting.md",
+        "remote_work_policy.md",
+        "acceptable_use.md",
+        "vpn_access.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.018694499973207712,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q050",
+      "category": "multi_document",
+      "query": "A Priority 2 network ticket missed its update target. Which escalation and SLA rules apply?",
+      "relevant_docs": [
+        "network_outages.md",
+        "escalation_procedures.md",
+        "service_level_agreements.md"
+      ],
+      "retrieved_docs": [
+        "escalation_procedures.md",
+        "service_level_agreements.md",
+        "network_outages.md",
+        "hardware_requests.md",
+        "incident_management.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.01775550004094839,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q051",
+      "category": "multi_document",
+      "query": "An emergency production fix is needed during a service incident. What change and incident process applies?",
+      "relevant_docs": [
+        "change_management.md",
+        "incident_management.md"
+      ],
+      "retrieved_docs": [
+        "change_management.md",
+        "incident_management.md",
+        "escalation_procedures.md",
+        "service_level_agreements.md",
+        "network_outages.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.019678300013765693,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q052",
+      "category": "multi_document",
+      "query": "A lost laptop may contain restricted information. Which response policies should be followed?",
+      "relevant_docs": [
+        "endpoint_protection.md",
+        "data_classification.md",
+        "incident_management.md"
+      ],
+      "retrieved_docs": [
+        "data_classification.md",
+        "acceptable_use.md",
+        "hardware_requests.md",
+        "endpoint_protection.md",
+        "vpn_access.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.01669019996188581,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 0.3333333333333333,
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q053",
+      "category": "multi_document",
+      "query": "What are the rules for securing confidential data while working remotely and using company systems?",
+      "relevant_docs": [
+        "remote_work_policy.md",
+        "acceptable_use.md",
+        "data_classification.md"
+      ],
+      "retrieved_docs": [
+        "data_classification.md",
+        "acceptable_use.md",
+        "vpn_access.md",
+        "software_installation.md",
+        "data_backup_recovery.md"
+      ],
+      "out_of_domain": false,
+      "rejected": false,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.016615699976682663,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 0.6666666666666666,
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q054",
+      "category": "out_of_domain",
+      "query": "What is the best recipe for sourdough bread?",
+      "relevant_docs": [],
+      "retrieved_docs": [
+        "service_level_agreements.md",
+        "software_installation.md",
+        "employee_offboarding.md",
+        "data_backup_recovery.md",
+        "acceptable_use.md"
+      ],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.015365000115707517,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q055",
+      "category": "out_of_domain",
+      "query": "Who won the last international cricket championship?",
+      "relevant_docs": [],
+      "retrieved_docs": [
+        "password_policy.md",
+        "email_troubleshooting.md",
+        "remote_work_policy.md",
+        "endpoint_protection.md",
+        "escalation_procedures.md"
+      ],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.014853799948468804,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q056",
+      "category": "out_of_domain",
+      "query": "How do I prune a lemon tree in early spring?",
+      "relevant_docs": [],
+      "retrieved_docs": [
+        "software_installation.md",
+        "phishing_response.md",
+        "data_backup_recovery.md",
+        "hardware_requests.md",
+        "employee_onboarding.md"
+      ],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.01678909990005195,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q057",
+      "category": "out_of_domain",
+      "query": "Recommend a weekend itinerary for visiting Kyoto temples.",
+      "relevant_docs": [],
+      "retrieved_docs": [
+        "hardware_requests.md",
+        "employee_offboarding.md",
+        "escalation_procedures.md",
+        "network_outages.md",
+        "service_level_agreements.md"
+      ],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.017575199948623776,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q058",
+      "category": "out_of_domain",
+      "query": "Explain how to tune a guitar by ear.",
+      "relevant_docs": [],
+      "retrieved_docs": [
+        "change_management.md",
+        "software_installation.md",
+        "phishing_response.md",
+        "data_backup_recovery.md",
+        "data_classification.md"
+      ],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.015000700019299984,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q059",
+      "category": "out_of_domain",
+      "query": "What is the current exchange rate between euros and yen?",
+      "relevant_docs": [],
+      "retrieved_docs": [
+        "remote_work_policy.md",
+        "phishing_response.md",
+        "access_permissions.md",
+        "escalation_procedures.md",
+        "password_policy.md"
+      ],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.013805599883198738,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    },
+    {
+      "mode": "hybrid",
+      "question_id": "q060",
+      "category": "out_of_domain",
+      "query": "What are the rules of chess castling?",
+      "relevant_docs": [],
+      "retrieved_docs": [
+        "employee_offboarding.md",
+        "escalation_procedures.md",
+        "hardware_requests.md",
+        "employee_onboarding.md",
+        "service_level_agreements.md"
+      ],
+      "out_of_domain": true,
+      "rejected": true,
+      "relevance_threshold": 0.35,
+      "latency_seconds": 0.01718840003013611,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "precision_at_5": null
+    }
+  ]
+}
