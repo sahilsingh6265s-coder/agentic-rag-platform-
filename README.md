@@ -1,6 +1,62 @@
 # Enterprise Agentic RAG Platform
 
-An IT support workbench with a three-page Streamlit app and a CLI. It combines **LangGraph**, retrieval over fictional enterprise policies, **MCP over local stdio**, and human-approved ticket actions backed by SQLite.
+An IT support workbench with a Next.js recruiter demo, a three-page Streamlit app, and a CLI. It combines **LangGraph**, retrieval over fictional enterprise policies, **MCP over local stdio**, and human-approved ticket actions backed by SQLite.
+
+## Next.js recruiter demo
+
+The web demo uses a three-page Next.js frontend and a FastAPI service. **Copilot** shows grounded answers, source excerpts, traces, and pending approvals. **Operations** shows the visitor's SQLite tickets and audit history, with a separately labelled simulated health panel. **Evaluation** reads the versioned JSON and CSV benchmark artifacts, including the development and holdout splits. The published benchmark uses a fictional corpus.
+
+```text
+Browser -> Next.js pages + same-origin API gateway (Vercel)
+                  -> FastAPI container, one worker
+                       -> existing ApplicationService and LangGraph
+                       -> MCP stdio tools -> RAG and simulated service health
+                       -> mounted SQLite volume -> sessions, checkpoints, tickets and audit
+                       -> versioned evaluation artifacts
+```
+
+### Run locally
+
+Use Python 3.13 and Node.js 22 or newer, from the repository root. These commands use the short-path virtual environment described below. If it does not exist, create it first with `py -3.13 -m venv (Join-Path $env:TEMP 'agentic-rag-platform-venv')`.
+Generate a shared local secret once with `py -3.13 -c "import secrets; print(secrets.token_urlsafe(32))"` and use that value in both terminal prompts.
+
+```powershell
+$python = Join-Path $env:TEMP 'agentic-rag-platform-venv\Scripts\python.exe'
+& $python -m pip install -r requirements.txt -r requirements-api.txt
+& $python src/rag/index_documents.py --mode hybrid
+$env:DEMO_PROXY_SECRET = Read-Host 'Demo proxy secret'
+& $python -m uvicorn src.application.api:app --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
+```
+
+In a second terminal, set `DEMO_PROXY_SECRET` to the same value. For a persistent local setup, add the secret to the backend's ignored root `.env` and to `frontend/.env.local`. Use `frontend/.env.example` for the frontend configuration.
+
+```powershell
+cd frontend
+$env:DEMO_PROXY_SECRET = Read-Host 'Demo proxy secret'
+$env:DEMO_BACKEND_URL = 'http://127.0.0.1:8000'
+npm.cmd ci
+npm.cmd run dev -- --hostname 127.0.0.1
+```
+
+Open `http://127.0.0.1:3000`. Mock mode needs no Groq key. On the backend, set `DEMO_PROVIDER=groq` and `GROQ_API_KEY` to enable live inference for new sessions. The existing benchmark files still show the provider that produced them. Use `DEMO_RETRIEVAL_MODE=tfidf` to start new visitors in lexical mode while the model downloads for semantic and hybrid queries.
+
+### Screenshots
+
+| Enterprise AI Copilot | Operations Intelligence | AI Evaluation Analytics |
+| --- | --- | --- |
+| [![Copilot conversation with source citations](reports/phase7/screenshots/ai-copilot.png)](reports/phase7/screenshots/ai-copilot.png) | [![Ticket register and simulated service health](reports/phase7/screenshots/operations-intelligence.png)](reports/phase7/screenshots/operations-intelligence.png) | [![Holdout retrieval metrics and comparison chart](reports/phase7/screenshots/ai-evaluation-analytics.png)](reports/phase7/screenshots/ai-evaluation-analytics.png) |
+
+### Tests and hosting
+
+```powershell
+& $python -m pytest -q
+cd frontend
+npm.cmd run build
+npx.cmd playwright install chromium
+npm.cmd run test:e2e
+```
+
+The browser tests need the running frontend and backend from the local setup in Mock mode. Set `E2E_BASE_URL` for a different frontend address or `E2E_BROWSER_CHANNEL=chrome` to use an installed Chrome browser. See the [deployment and compatibility guide](infra/deploy-demo.md) for environment variables, container setup, estimated costs, and public smoke tests. This branch has been verified locally. A deployed backend with a persistent volume and an authenticated Vercel project are required to publish the working public demo.
 
 ## The problem it solves
 The assistant answers policy questions with citations, checks simulated service health, and creates or updates support tickets after explicit approval. The workbench also shows session-scoped operations data and offline retrieval, grounding, workflow, and security results.

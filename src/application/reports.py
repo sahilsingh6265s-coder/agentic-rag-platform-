@@ -62,3 +62,12 @@ class ReportRepository:
             return data["question_count"], data["summaries"]
         except (OSError, ValueError, KeyError, TypeError) as exc:
             raise ReportUnavailable("The historical retrieval report is unavailable.") from exc
+
+    def historical_download(self, format):
+        if format not in {"json", "csv"}:
+            raise ReportUnavailable("Select a supported report format.")
+        name = f"retrieval_benchmark.{format}"
+        try:
+            return name, (self.root / name).read_bytes()
+        except OSError as exc:
+            raise ReportUnavailable("The historical retrieval report is unavailable.") from exc
