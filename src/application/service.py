@@ -45,7 +45,7 @@ def _now() -> str:
 
 
 class ApplicationService:
-    def __init__(self, registry_path=None, checkpoint_path=None):
+    def __init__(self, registry_path=None, checkpoint_path=None, *, ticket_path=None, defaults=None):
         self.registry = Path(
             registry_path or os.environ.get("WEB_WORKSPACE_DB", ROOT / ".agent_state" / "web-workspaces.sqlite")
         ).expanduser().resolve()
@@ -53,6 +53,8 @@ class ApplicationService:
             "LANGGRAPH_CHECKPOINT_PATH", ROOT / ".agent_state" / "checkpoints.sqlite"
         )
         self.checkpoint_path = str(Path(checkpoint_path).expanduser().resolve())
+        self.ticket_path = ticket_path
+        self.defaults = defaults
         self.registry.parent.mkdir(parents=True, exist_ok=True)
         with self._connection() as db:
             db.execute("""
@@ -78,10 +80,11 @@ class ApplicationService:
                     db.execute("BEGIN IMMEDIATE")
                 yield db
 
-    @staticmethod
-    def _insert(db, name):
-        provider = os.environ.get("WEB_DEFAULT_PROVIDER", "mock")
-        mode = os.environ.get("WEB_DEFAULT_RETRIEVAL_MODE", "hybrid")
+    def _insert(self, db, name):
+        provider, mode = self.defaults or (
+            os.environ.get("WEB_DEFAULT_PROVIDER", "mock"),
+            os.environ.get("WEB_DEFAULT_RETRIEVAL_MODE", "hybrid"),
+        )
         if provider not in PROVIDERS or mode not in RETRIEVAL_MODES:
             raise WorkspaceError("Web provider or retrieval defaults are invalid.")
         if provider == "groq" and not groq_available():
@@ -128,9 +131,10 @@ class ApplicationService:
     def _workflow(self, workspace):
         workflow = LangGraphWorkflow(
             checkpoint_path=self.checkpoint_path,
+            ticket_path=self.ticket_path,
             tool_transport="mcp",
             model_call=partial(call_llm, provider=workspace["provider"]),
-            tool_executor=partial(execute_mcp_tool, knowledge_settings={
+            tool_executor=partial(execute_mcp_tool, ticket_path=self.ticket_path, knowledge_settings={
                 "LLM_PROVIDER": workspace["provider"], "RETRIEVAL_MODE": workspace["retrieval_mode"],
             }),
         )
@@ -154,7 +158,7 @@ class ApplicationService:
                 (provider, retrieval_mode, session_id),
             )
 
-    def _read_workspace(self, session_id):
+    def workspace(self, session_id):
         with self._connection() as db:
             return self._workspace(db, session_id)
 
@@ -170,7 +174,7 @@ class ApplicationService:
         return None
 
     def chat(self, session_id, *, history_limit=30):
-        workspace = self._read_workspace(session_id)
+        workspace = self.workspace(session_id)
         config = self._config(session_id)
         with self._workflow(workspace) as workflow:
             active = workflow.graph.get_state(config)
@@ -236,14 +240,14 @@ class ApplicationService:
         values = validate_tool_call(tool, arguments)
         with self._connection(locked=True) as db:
             workspace = self._workspace(db, session_id)
-            if "ticket_id" in values and "error" in TicketStore().get(session_id, values["ticket_id"]):
+            if "ticket_id" in values and "error" in self.ticket(session_id, values["ticket_id"]):
                 raise WorkspaceError("Ticket not found in this workspace.")
             with self._workflow(workspace) as workflow:
                 workflow.request_action(tool, values, session_id=session_id)
 
     def operations(self, session_id):
-        self._read_workspace(session_id)
-        records = TicketStore().records(session_id)
+        self.workspace(session_id)
+        records = TicketStore(self.ticket_path).records(session_id)
         return {
             "records": records,
             "status": dict(Counter(record["status"] for record in records)),
@@ -253,24 +257,25 @@ class ApplicationService:
         }
 
     def ticket(self, session_id, ticket_id):
-        self._read_workspace(session_id)
+        self.workspace(session_id)
         values = validate_tool_call("ticket_status", {"ticket_id": ticket_id})
-        return TicketStore().get(session_id, values["ticket_id"])
+        return TicketStore(self.ticket_path).get(session_id, values["ticket_id"])
 
     def service_health(self, session_id):
-        self._read_workspace(session_id)
+        self.workspace(session_id)
         return [
-            execute_mcp_tool("system_health", {"system_name": name}, session_id=session_id)
+            execute_mcp_tool("system_health", {"system_name": name}, session_id=session_id,
+                             ticket_path=self.ticket_path)
             for name in sorted(SUPPORTED_SYSTEM_NAMES)
         ]
 
     def export_tickets(self, session_id, ticket_ids):
-        self._read_workspace(session_id)
+        self.workspace(session_id)
         selected = set(ticket_ids)
         output = StringIO(newline="")
         writer = csv.DictWriter(output, fieldnames=TICKET_FIELDS)
         writer.writeheader()
-        for row in TicketStore().records(session_id):
+        for row in TicketStore(self.ticket_path).records(session_id):
             if row["ticket_id"] in selected:
                 writer.writerow({key: _csv_cell(row.get(key, "")) for key in TICKET_FIELDS})
         return output.getvalue()

@@ -24,6 +24,7 @@ _KNOWLEDGE_ENV = {
     "RAG_TFIDF_MIN_RELEVANCE_SCORE", "RAG_SEMANTIC_MIN_RELEVANCE_SCORE",
     "RAG_HYBRID_MIN_RELEVANCE_SCORE",
     "HF_HOME", "HF_HUB_CACHE", "HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE",
+    "OMP_NUM_THREADS", "MKL_NUM_THREADS", "TOKENIZERS_PARALLELISM",
     "SSL_CERT_FILE", "SSL_CERT_DIR", "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY",
 }
 
@@ -40,10 +41,11 @@ def execute_mcp_tool(
     idempotency_key: str = "",
     session_id: str = "default",
     knowledge_settings: dict[str, str] | None = None,
+    ticket_path: str | Path | None = None,
 ) -> dict:
     values = validate_tool_call(tool_name, arguments)
     validate_session_id(session_id)
-    env = {"TICKET_DB_PATH": str(TicketStore().path), "SUPPORT_MCP_SESSION_ID": session_id}
+    env = {"TICKET_DB_PATH": str(TicketStore(ticket_path).path), "SUPPORT_MCP_SESSION_ID": session_id}
     if tool_name == "knowledge_retrieval":
         env.update({key: os.environ[key] for key in _KNOWLEDGE_ENV if key in os.environ})
         if knowledge_settings:

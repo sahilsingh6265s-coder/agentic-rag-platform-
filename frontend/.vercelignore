@@ -1,0 +1,8 @@
+.env*
+.next
+node_modules
+playwright-report
+test-results
+tests
+playwright.config.ts
+*.tsbuildinfo

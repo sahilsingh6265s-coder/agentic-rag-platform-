@@ -26,3 +26,11 @@ env/
 .cache/huggingface/
 .cache/torch/
 /Microsoft/Windows/PowerShell/ModuleAnalysisCache
+/.demo_state/
+/frontend/node_modules/
+/frontend/.next/
+/frontend/.vercel/
+/frontend/playwright-report/
+/frontend/test-results/
+/frontend/*.tsbuildinfo
+/frontend/next-env.d.ts

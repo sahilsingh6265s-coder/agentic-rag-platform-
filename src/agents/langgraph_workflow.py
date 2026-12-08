@@ -352,9 +352,11 @@ class LangGraphWorkflow:
         tool_transport: Optional[str] = None,
         model_call=None,
         tool_executor=None,
+        ticket_path=None,
     ) -> None:
         self.model_call = model_call
         self.tool_executor = tool_executor
+        self.ticket_path = ticket_path
         self.tool_transport = (
             tool_transport or os.environ.get("AGENT_TOOL_TRANSPORT", "mcp")
         ).strip().lower()
@@ -1067,7 +1069,7 @@ class LangGraphWorkflow:
         config = self._session_config(session_id)
         outcome = "summarized"
         try:
-            tickets = TicketStore().conversation_tickets(session_id)
+            tickets = TicketStore(self.ticket_path).conversation_tickets(session_id)
             answer = render_conversation_summary(self.graph.get_state_history(config), tickets)
         except (sqlite3.Error, OSError, ValueError, KeyError, TypeError) as exc:
             logger.warning("Conversation summary could not read session records (%s).", type(exc).__name__)
